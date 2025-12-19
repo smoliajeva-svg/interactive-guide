@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menopause Wellness Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #f9f7ff 0%, #e8e0f5 100%); color: #333; line-height: 1.5; padding: 20px; max-width: 600px; margin: 0 auto; }
+        .screen { display: none; min-height: 100vh; padding: 40px 20px; text-align: center; }
+        .screen.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.2em; font-weight: 700; margin-bottom: 10px; color: #4a3c6e; }
+        h2 { font-size: 1.8em; margin-bottom: 15px; color: #5a4a7a; }
+        p, li { font-size: 1.1em; margin-bottom: 15px; }
+        .btn { display: block; margin: 20px auto; padding: 15px 30px; font-size: 1.1em; font-weight: 600; border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: #6b5acf; color: white; }
+        .btn-primary:hover { background: #5a4ab8; transform: translateY(-2px); }
+        .btn-secondary { background: #e0d8f0; color: #4a3c6e; }
+        .btn-secondary:hover { background: #d0c8e0; }
+        .card { background: white; border-radius: 20px; padding: 25px; margin: 20px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .cards { display: flex; flex-direction: column; gap: 15px; }
+        .card-item { background: #f8f6ff; padding: 20px; border-radius: 15px; border-left: 4px solid #6b5acf; }
+        .accordion { background: white; margin: 15px 0; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+        .accordion-header { padding: 20px; background: #f8f6ff; cursor: pointer; font-weight: 600; border-bottom: 1px solid #e0d8f0; }
+        .accordion-content { padding: 0 20px 20px; display: none; max-height: 0; overflow: hidden; transition: all 0.3s; }
+        .accordion.active .accordion-content { display: block; max-height: 500px; padding: 20px; }
+        .progress { background: #e0d8f0; height: 8px; border-radius: 4px; margin: 20px 0; overflow: hidden; }
+        .progress-bar { height: 100%; background: #6b5acf; width: 0%; transition: width 0.5s; }
+        .symptom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; text-align: left; }
+        .symptom-item label { display: block; padding: 12px; background: #f8f6ff; border-radius: 10px; cursor: pointer; }
+        input[type="checkbox"] { margin-right: 10px; transform: scale(1.2); }
+        .focus-cards { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        .focus-card { padding: 20px; background: #f8f6ff; border-radius: 15px; cursor: pointer; transition: all 0.3s; min-width: 140px; }
+        .focus-card.selected, .focus-card:hover { background: #6b5acf; color: white; transform: translateY(-3px); }
+        .checklist { text-align: left; max-width: 400px; margin: 20px auto; }
+        .checklist input[type="checkbox"] { transform: scale(1.5); margin-right: 15px; }
+        .calculator { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        input[type="number"], select { padding: 12px; font-size: 1.1em; border: 2px solid #e0d8f0; border-radius: 10px; width: 100%; max-width: 200px; margin: 10px 0; }
+        .tracker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: 5px; margin: 20px 0; }
+        .tracker-day { background: #f8f6ff; padding: 10px; border-radius: 8px; min-height: 100px; }
+        .tracker-checkbox { transform: scale(1.8); margin: 5px 0; }
+        .toggle { font-size: 0.95em; color: #6b5acf; cursor: pointer; text-decoration: underline; }
+        .disclaimer { background: #fff3cd; padding: 15px; border-radius: 10px; border-left: 4px solid #ffc107; margin: 20px 0; font-size: 0.95em; }
+        @media (max-width: 480px) { h1 { font-size: 1.8em; } .btn { padding: 14px 25px; } }
+    </style>
+</head>
+<body>
+    <!-- SCREEN 0: WELCOME -->
+    <div id="screen0" class="screen active">
+        <div class="card">
+            <h1>Understanding Weight Changes During Menopause</h1>
+            <p><strong>This is not your fault. Your body is changing — and it can be supported.</strong></p>
+            <p>Menopause affects hormones, metabolism, sleep, and stress.<br>This guide helps you work with your body using small, practical steps.<br>You do not need to do everything.<br>You can start gently.</p>
+            <button class="btn btn-primary" onclick="nextScreen(1)">Start in 5 minutes</button>
+            <button class="btn btn-secondary" onclick="nextScreen(1)">Explore the full guide</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 1: HOW THIS GUIDE WORKS -->
+    <div id="screen1" class="screen">
+        <div class="card">
+            <h2>How this guide supports you</h2>
+            <div class="cards">
+                <div class="card-item">
+                    <strong>Understand what’s happening</strong><br>Short, clear explanations of what menopause is doing inside your body.
+                </div>
+                <div class="card-item">
+                    <strong>Choose what matters most right now</strong><br>You focus only on what feels hardest for you.
+                </div>
+                <div class="card-item">
+                    <strong>Take small daily actions</strong><br>Simple habits that support weight, energy, and mood.
+                </div>
+            </div>
+            <p><em>There is no perfect way to do this.<br>Small steps, repeated, work best in menopause.</em></p>
+            <button class="btn btn-primary" onclick="nextScreen(2)">Continue</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: WHAT’S HAPPENING IN YOUR BODY -->
+    <div id="screen2" class="screen">
+        <div class="card">
+            <h2>What’s happening during menopause</h2>
+            <p>Hormone changes during menopause affect how your body stores fat, uses energy, and responds to stress. This can make weight changes feel sudden and frustrating.<br><strong>It is biology — not a lack of willpower.</strong></p>
+            <div class="accordion" onclick="toggleAccordion(this)">
+                <div class="accordion-header">Hormones & fat storage</div>
+                <div class="accordion-content">
+                    <ul>
+                        <li>Oestrogen changes affect where fat is stored, especially around the middle.</li>
+                        <li>Progesterone fluctuations impact insulin sensitivity.</li>
+                        <li>This shifts fat from hips/thighs to abdomen.[file:1]</li>
+                    </ul>
+                    <p><em>Why this matters: Supports targeted nutrition like Mediterranean patterns.</em></p>
+                </div>
+            </div>
+            <div class="accordion" onclick="toggleAccordion(this)">
+                <div class="accordion-header">Muscle & metabolism</div>
+                <div class="accordion-content">
+                    <ul>
+                        <li>Muscle loss slows metabolism by 5% per decade post-30.</li>
+                        <li>Protein needs rise to 1.2-1.6g/kg body weight.[file:1]</li>
+                        <li>Strength training preserves bone/muscle.</li>
+                    </ul>
+                    <p><em>Why this matters: Counters weight gain via 6 pillars.</em></p>
+                </div>
+            </div>
+            <div class="accordion" onclick="toggleAccordion(this)">
+                <div class="accordion-header">Blood sugar & insulin</div>
+                <div class="accordion-content">
+                    <ul>
+                        <li>Lower oestrogen reduces glucose handling.</li>
+                        <li>Leads to cravings, energy crashes.</li>
+                        <li>Balanced plates stabilize levels.[file:1]</li>
+                    </ul>
+                    <p><em>Why this matters: Protein/fiber first reduces midlife gain.</em></p>
+                </div>
+            </div>
+            <div class="accordion" onclick="toggleAccordion(this)">
+                <div class="accordion-header">Sleep & stress</div>
+                <div class="accordion-content">
+                    <ul>
+                        <li>Cortisol rises, worsens fat storage.</li>
+                        <li>Poor sleep spikes hunger hormones.</li>
+                        <li>Daily rituals rebalance nervous system.[file:1]</li>
+                    </ul>
+                    <p><em>Why this matters: Foundations for all pillars.</em></p>
+                </div>
+            </div>
+            <p><em>Understanding this helps you make changes that actually work.</em></p>
+            <button class="btn btn-primary" onclick="nextScreen(3)">Check my symptoms</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: SYMPTOM CHECK-IN -->
+    <div id="screen3" class="screen">
+        <div class="card">
+            <h2>How is menopause affecting you right now?</h2>
+            <p><em>Tick the symptoms you’ve noticed recently.<br>There are no right or wrong answers.</em></p>
+            <div class="progress"><div id="symptom-progress" class="progress-bar"></div></div>
+            <p id="symptom-instructions">This helps personalise your next steps.</p>
+            <div class="symptom-grid">
+                <div><label><input type="checkbox" onchange="updateSymptomProgress()"> Hot flushes</label></div>
+                <div><label><input type="checkbox" onchange="updateSymptomProgress()"> Sleep problems</label></div>
+                <div><label><input type="checkbox" onchange="updateSymptomProgress()"> Mood swings</label></div>
+                <div><label><input type="checkbox" onchange="updateSymptomProgress()"> Weight gain (midsection)</label></div>
+                <div><label><input type="checkbox" onchange="updateSymptomProgress()"> Brain fog</label></div>
+                <div><label><input type="checkbox" onchange="updateSymptomProgress()"> Fatigue/energy crashes</label></div>
+                <div><label><input type="checkbox" onchange="updateSymptomProgress()"> Joint pain</label></div>
+                <div><label><input type="checkbox" onchange="updateSymptomProgress()"> Anxiety</label></div>
+                <!-- More from PDF [file:1] -->
+            </div>
+            <div id="symptom-summary" style="display:none;">
+                <p>Many women with similar symptoms feel better with small, consistent lifestyle changes.<br>You are not alone in this.</p>
+            </div>
+            <button class="btn btn-primary" id="symptom-btn" onclick="completeSymptoms()" disabled>What should I focus on first?</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: CHOOSE YOUR FOCUS -->
+    <div id="screen4" class="screen">
+        <div class="card">
+            <h2>What feels hardest right now?</h2>
+            <p><em>Choose one or two areas only.<br>You can change this later.</em></p>
+            <div class="focus-cards">
+                <div class="focus-card" onclick="toggleFocus(this)">Sleep & fatigue</div>
+                <div class="focus-card" onclick="toggleFocus(this)">Weight changes</div>
+                <div class="focus-card" onclick="toggleFocus(this)">Energy & cravings</div>
+                <div class="focus-card" onclick="toggleFocus(this)">Mood & anxiety</div>
+                <div class="focus-card" onclick="toggleFocus(this)">Brain fog & focus</div>
+            </div>
+            <p id="focus-reassurance"><em>You don’t need to fix everything at once.</em></p>
+            <button class="btn btn-primary" id="focus-btn" onclick="nextScreen(5)" disabled>Show me my plan</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 5: YOUR DAY 1 PLAN -->
+    <div id="screen5" class="screen">
+        <div class="card">
+            <h2>Your focus for today</h2>
+            <p>Today, just aim for these three things:</p>
+            <div class="checklist">
+                <label><input type="checkbox"> Drink a glass of water this morning</label>
+                <label><input type="checkbox"> Take a short walk (5–10 minutes counts)</label>
+                <label><input type="checkbox"> Add protein to one meal (25g target)[file:1]</label>
+            </div>
+            <p class="toggle" onclick="toggleMoreOptions()">Want to see more options? (optional)</p>
+            <div id="more-options" style="display:none;">
+                <p>From 6 pillars: Stress breathwork, connection moment.[file:1]</p>
+            </div>
+            <p><em>If this is all you do today, that is enough.</em></p>
+            <button class="btn btn-primary" onclick="nextScreen(6)">Done for today</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 6: FOOD & PROTEIN -->
+    <div id="screen6" class="screen">
+        <div class="card">
+            <h2>Food that supports your body in menopause</h2>
+            <p>You are not dieting.<br>You are nourishing your body so it feels safer and more stable.</p>
+            <div class="calculator">
+                <h3>Protein Calculator</h3>
+                <label>Weight (kg): <input type="number" id="weight" min="40" max="120" value="65"></label>
+                <p>Your target: <strong id="protein-target">78-104g/day</strong> (1.2-1.6g/kg)[file:1]</p>
+                <p><em>Protein helps protect muscle, stabilise blood sugar, and reduce cravings.<br>This is a guide — not a rule.</em></p>
+            </div>
+            <p>Balanced plate (Mediterranean): ½ vegetables • ¼ protein • ¼ whole grains • healthy fats (olive oil, nuts)[file:1]</p>
+            <p><em>Simple meals, repeated, work well in menopause.</em></p>
+            <button class="btn btn-primary" onclick="nextScreen(7)">Save my food focus</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 7: MOVEMENT -->
+    <div id="screen7" class="screen">
+        <div class="card">
+            <h2>Movement that helps (without pressure)</h2>
+            <p>Movement supports metabolism, mood, sleep, and bone health.</p>
+            <ul>
+                <li>✔ Walking (brisk, daily)</li>
+                <li>✔ Short sessions (10-20 min)</li>
+                <li>✔ Gentle strength 2x/week[file:1]</li>
+            </ul>
+            <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn btn-primary" style="flex:1; min-width:120px;" onclick="selectMovement('walk'); nextScreen(8);">I’ll focus on walking</button>
+                <button class="btn btn-secondary" style="flex:1; min-width:120px;" onclick="selectMovement('strength'); nextScreen(8);">I’ll add strength training</button>
+                <button class="btn btn-secondary" style="flex:1; min-width:120px;" onclick="nextScreen(8);">I’ll decide later</button>
+            </div>
+            <p><em>Any movement is better than none.</em></p>
+        </div>
+    </div>
+
+    <!-- SCREEN 8: SLEEP & STRESS SUPPORT -->
+    <div id="screen8" class="screen">
+        <div class="card">
+            <h2>Calm your nervous system</h2>
+            <p>During menopause, your body is more sensitive to stress. Supporting calm helps everything else work better.</p>
+            <p>Choose one option:</p>
+            <div class="focus-cards">
+                <div class="focus-card" onclick="selectStress(this)">Slow breathing</div>
+                <div class="focus-card" onclick="selectStress(this)">Gentle stretching</div>
+                <div class="focus-card" onclick="selectStress(this)">Screen-free wind-down</div>
+                <div class="focus-card" onclick="selectStress(this)">Journalling</div>
+                <div class="focus-card" onclick="selectStress(this)">Quiet walk</div>
+            </div>
+            <p><em>One calming habit per day is enough.</em></p>
+            <button class="btn btn-primary" id="stress-btn" onclick="nextScreen(9)" disabled>Save my choice</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 9: SUPPLEMENTS -->
+    <div id="screen9" class="screen">
+        <div class="card">
+            <h2>Optional support</h2>
+            <p><strong>Supplements can support lifestyle changes — they are not required.</strong></p>
+            <p>Some women find supplements helpful alongside food, movement, sleep, and stress support.<br>They are not essential for success.[file:1]</p>
+            <div class="disclaimer">
+                <strong>Safety note:</strong> Always check with a healthcare professional if you have medical conditions or take medication.
+            </div>
+            <p>4Life protocol (if chosen): Morning PROTF/AgePro/GluCoach; Evening Belle Vie; Bed Reflexion.[file:1]</p>
+            <div style="display:flex; gap:20px; justify-content:center;">
+                <button class="btn btn-primary" onclick="nextScreen(10)">Explore supplements</button>
+                <button class="btn btn-secondary" onclick="nextScreen(10)">Skip this for now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 10: 30-DAY TRACKER -->
+    <div id="screen10" class="screen">
+        <div class="card">
+            <h2>Your 30-day progress</h2>
+            <p>Tick what you manage each day.<br>This is about awareness, not perfection.</p>
+            <div class="tracker-grid" id="tracker">
+                <!-- Dynamic 30 days -->
+            </div>
+            <p><em>Missed days happen. Just continue when you can.<br>Consistency matters more than intensity.</em></p>
+            <button class="btn btn-primary" onclick="nextScreen(11)">Continue</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 11: WEEKLY CHECK-IN -->
+    <div id="screen11" class="screen">
+        <div class="card">
+            <h2>Weekly check-in</h2>
+            <p>What felt easy this week?</p>
+            <textarea placeholder="e.g., Morning water ritual" rows="3" style="width:100%; padding:15px; border-radius:10px; border:2px solid #e0d8f0;"></textarea>
+            <p>What felt hard?</p>
+            <textarea placeholder="e.g., Evening screen time" rows="2" style="width:100%; padding:15px; border-radius:10px; border:2px solid #e0d8f0;"></textarea>
+            <p>What would you like to keep doing?</p>
+            <textarea placeholder="e.g., Protein at meals" rows="2" style="width:100%; padding:15px; border-radius:10px; border:2px solid #e0d8f0;"></textarea>
+            <p><em>Adjusting your plan is part of progress.</em></p>
+            <button class="btn btn-primary" onclick="nextScreen(12)">Adjust my plan</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 12: DAY 30 REFLECTION -->
+    <div id="screen12" class="screen">
+        <div class="card">
+            <h2>Your 30-day reflection</h2>
+            <p>Take a moment to notice what’s changed — physically and emotionally.</p>
+            <p>Many women notice better energy, fewer cravings, improved sleep, and more confidence after consistent small changes.[file:1]</p>
+            <p><strong>Menopause is not the end of your vitality.<br>It’s a transition that asks for a different kind of care.</strong></p>
+            <div style="display:flex; flex-direction:column; gap:15px;">
+                <button class="btn btn-primary" onclick="resetGuide()">Repeat the 30-day plan</button>
+                <button class="btn btn-secondary">Continue my key habits</button>
+                <button class="btn btn-secondary">Seek extra support</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 0;
+        const totalScreens = 13;
+        let symptomCount = 0, totalSymptoms = 8;
+        let selectedFocus = [];
+        let selectedStress = null;
+
+        function nextScreen(n) {
+            document.getElementById(`screen${currentScreen}`).classList.remove('active');
+            currentScreen = n;
+            document.getElementById(`screen${currentScreen}`).classList.add('active');
+            if (n === 10) initTracker();
+            if (n === 6) updateProtein();
+        }
+
+        function toggleAccordion(el) {
+            el.classList.toggle('active');
+        }
+
+        function updateSymptomProgress() {
+            symptomCount = document.querySelectorAll('#screen3 input:checked').length;
+            document.getElementById('symptom-progress').style.width = (symptomCount / totalSymptoms * 100) + '%';
+            document.getElementById('symptom-btn').disabled = symptomCount < 2;
+            if (symptomCount >= 3) {
+                document.getElementById('symptom-summary').style.display = 'block';
+            }
+        }
+
+        function completeSymptoms() {
+            document.getElementById('symptom-instructions').innerHTML = 'Based on your symptoms: Prioritize sleep, protein, movement.[file:1]';
+            nextScreen(4);
+        }
+
+        function toggleFocus(el) {
+            el.classList.toggle('selected');
+            const idx = selectedFocus.indexOf(el.textContent);
+            if (idx > -1) selectedFocus.splice(idx, 1);
+            else selectedFocus.push(el.textContent);
+            document.getElementById('focus-btn').disabled = selectedFocus.length === 0;
+            if (selectedFocus.length > 2) selectedFocus.shift(); // Limit to 2
+        }
+
+        function selectMovement(type) { console.log('Movement:', type); }
+        function selectStress(el) {
+            document.querySelectorAll('#screen8 .focus-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedStress = el.textContent;
+            document.getElementById('stress-btn').disabled = false;
+        }
+
+        function toggleMoreOptions() {
+            const el = document.getElementById('more-options');
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function updateProtein() {
+            const weight = document.getElementById('weight').value;
+            const target = (weight * 1.2).toFixed(0) + '-' + (weight * 1.6).toFixed(0);
+            document.getElementById('protein-target').textContent = target + 'g/day';
+        }
+
+        function initTracker() {
+            const tracker = document.getElementById('tracker');
+            tracker.innerHTML = '';
+            for (let i = 1; i <= 30; i++) {
+                const day = document.createElement('div');
+                day.className = 'tracker-day';
+                day.innerHTML = `<strong>Day ${i}</strong><br><label><input type="checkbox" class="tracker-checkbox"> Hydration</label><label><input type="checkbox" class="tracker-checkbox"> Movement</label><label><input type="checkbox" class="tracker-checkbox"> Protein</label>`;
+                tracker.appendChild(day);
+            }
+        }
+
+        function resetGuide() {
+            currentScreen = 0;
+            location.reload();
+        }
+
+        // Auto-save progress to localStorage for persistence
+        window.onbeforeunload = () => localStorage.setItem('menopause-progress', JSON.stringify({screen: currentScreen, focus: selectedFocus}));
+    </script>
+</body>
+</html>
